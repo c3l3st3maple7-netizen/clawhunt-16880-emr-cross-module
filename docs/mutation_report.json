@@ -1,0 +1,1225 @@
+{
+  "task_id": "16880",
+  "python": "3.12.16",
+  "mutants": 104,
+  "killed": 104,
+  "invalid": [],
+  "kill_rate": 1.0,
+  "results": [
+    {
+      "label": "identifier_guard_dropped",
+      "description": "empty / whitespace / non-str identifiers are accepted",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_identifier_and_number_guards",
+        "test_register_patient_normalization_and_duplicate"
+      ]
+    },
+    {
+      "label": "identifier_whitespace_allowed",
+      "description": "whitespace-only identifiers pass the guard",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_identifier_and_number_guards",
+        "test_register_patient_normalization_and_duplicate"
+      ]
+    },
+    {
+      "label": "finite_guard_bool_allowed",
+      "description": "_require_finite accepts bool timestamps",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_identifier_and_number_guards"
+      ]
+    },
+    {
+      "label": "finite_guard_nan_allowed",
+      "description": "_require_finite accepts NaN and Inf",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_identifier_and_number_guards"
+      ]
+    },
+    {
+      "label": "price_bool_allowed",
+      "description": "set_drug_price accepts True/False as an integer price",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_identifier_and_number_guards"
+      ]
+    },
+    {
+      "label": "price_negative_allowed",
+      "description": "set_drug_price accepts a negative price",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_identifier_and_number_guards"
+      ]
+    },
+    {
+      "label": "price_upsert_no_update",
+      "description": "set_drug_price does not overwrite an existing price",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_set_drug_price_upsert",
+        "test_close_encounter_bill_math_rounding_and_status",
+        "test_price_change_before_close_uses_current_price"
+      ]
+    },
+    {
+      "label": "price_key_not_lowercased",
+      "description": "set_drug_price stores the drug key without lowercasing",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_set_drug_price_upsert",
+        "test_price_change_before_close_uses_current_price"
+      ]
+    },
+    {
+      "label": "duplicate_patient_allowed",
+      "description": "register_patient no longer rejects a duplicate patient id",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_register_patient_normalization_and_duplicate"
+      ]
+    },
+    {
+      "label": "allergy_normalization_not_stripped",
+      "description": "allergy items are lowercased but whitespace is not stripped",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_register_patient_normalization_and_duplicate",
+        "test_prescribe_allergy_case_insensitive_and_normalized"
+      ]
+    },
+    {
+      "label": "allergy_dedupe_removed",
+      "description": "allergy normalization keeps duplicates",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_register_patient_normalization_and_duplicate"
+      ]
+    },
+    {
+      "label": "invalid_slot_inclusive",
+      "description": "slot_at == now is accepted as a future slot",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_book_appointment_validation_order"
+      ]
+    },
+    {
+      "label": "invalid_slot_dropped",
+      "description": "past slots are accepted",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_book_appointment_validation_order"
+      ]
+    },
+    {
+      "label": "slot_conflict_ignores_checked_in",
+      "description": "a CHECKED_IN appointment no longer blocks the doctor slot",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_book_appointment_conflict_rules"
+      ]
+    },
+    {
+      "label": "slot_conflict_includes_cancelled",
+      "description": "cancelled / no-show appointments keep blocking the doctor slot",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_book_appointment_conflict_rules",
+        "test_cancel_appointment_window_fees_and_rebook"
+      ]
+    },
+    {
+      "label": "slot_conflict_uses_gt",
+      "description": "slot conflict compares slot_at > instead of equality",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_book_appointment_validation_order",
+        "test_book_appointment_conflict_rules",
+        "test_patient_summary_empty_rich_and_isolation"
+      ]
+    },
+    {
+      "label": "slot_conflict_dropped",
+      "description": "SlotConflict is never raised",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_book_appointment_validation_order",
+        "test_book_appointment_conflict_rules"
+      ]
+    },
+    {
+      "label": "book_status_wrong",
+      "description": "booked appointments are stored as CHECKED_IN",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_identifier_and_number_guards",
+        "test_book_appointment_validation_order",
+        "test_book_appointment_conflict_rules",
+        "test_check_in_grace_boundaries_and_no_show",
+        "test_check_in_rollback_on_encounter_insert_failure",
+        "test_start_encounter_state_and_forbidden_order",
+        "test_prescribe_dose_bounds_and_validation_order",
+        "test_prescribe_allergy_case_insensitive_and_normalized",
+        "test_order_lab_validation_and_duplicate",
+        "test_record_lab_result_flag_boundaries",
+        "test_record_lab_result_notifications_and_state",
+        "test_record_lab_result_invalid_values_and_unknown_lab"
+      ]
+    },
+    {
+      "label": "book_returns_wrong_slot",
+      "description": "book_appointment returns now instead of slot_at",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_book_appointment_validation_order"
+      ]
+    },
+    {
+      "label": "checkin_grace_strict",
+      "description": "check-in at slot_at + 1800 is rejected (>= instead of >)",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_check_in_grace_boundaries_and_no_show",
+        "test_end_to_end_cross_module_flow"
+      ]
+    },
+    {
+      "label": "checkin_grace_dropped",
+      "description": "check-in grace window is extended by one extra second",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_book_appointment_conflict_rules",
+        "test_check_in_grace_boundaries_and_no_show",
+        "test_patient_summary_empty_rich_and_isolation"
+      ]
+    },
+    {
+      "label": "checkin_grace_constant",
+      "description": "CHECKIN_GRACE_SEC lowered from 1800.0 to 1799.0",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exception_hierarchy",
+        "test_check_in_grace_boundaries_and_no_show",
+        "test_end_to_end_cross_module_flow"
+      ]
+    },
+    {
+      "label": "checkin_no_show_not_persisted",
+      "description": "expired check-in does not persist NO_SHOW",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_book_appointment_conflict_rules",
+        "test_check_in_grace_boundaries_and_no_show"
+      ]
+    },
+    {
+      "label": "checkin_expired_not_raised",
+      "description": "expired check-in does not raise CheckInWindowExpired",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_book_appointment_conflict_rules",
+        "test_check_in_grace_boundaries_and_no_show",
+        "test_patient_summary_empty_rich_and_isolation"
+      ]
+    },
+    {
+      "label": "checkin_state_check_dropped",
+      "description": "check_in does not require status BOOKED",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_check_in_grace_boundaries_and_no_show"
+      ]
+    },
+    {
+      "label": "checkin_encounter_prefix",
+      "description": "encounter id lacks the enc- prefix",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_check_in_grace_boundaries_and_no_show",
+        "test_check_in_rollback_on_encounter_insert_failure",
+        "test_close_encounter_bill_math_rounding_and_status",
+        "test_close_encounter_rollback_on_update_failure",
+        "test_insurance_cap_accumulation_and_patient_isolation",
+        "test_patient_summary_empty_rich_and_isolation",
+        "test_end_to_end_cross_module_flow"
+      ]
+    },
+    {
+      "label": "checkin_appt_status_not_updated",
+      "description": "check_in leaves the appointment status BOOKED",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_check_in_grace_boundaries_and_no_show",
+        "test_cancel_appointment_window_fees_and_rebook",
+        "test_state_machine_closed_encounter_and_settled_bill"
+      ]
+    },
+    {
+      "label": "checkin_encounter_status_wrong",
+      "description": "new encounter is created IN_PROGRESS instead of CHECKED_IN",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_identifier_and_number_guards",
+        "test_check_in_grace_boundaries_and_no_show",
+        "test_start_encounter_state_and_forbidden_order",
+        "test_prescribe_dose_bounds_and_validation_order",
+        "test_prescribe_allergy_case_insensitive_and_normalized",
+        "test_order_lab_validation_and_duplicate",
+        "test_record_lab_result_flag_boundaries",
+        "test_record_lab_result_notifications_and_state",
+        "test_record_lab_result_invalid_values_and_unknown_lab",
+        "test_record_lab_result_rollback_on_notify_failure",
+        "test_close_encounter_validation_order",
+        "test_close_encounter_bill_math_rounding_and_status"
+      ]
+    },
+    {
+      "label": "start_forbidden_dropped",
+      "description": "start_encounter no longer enforces the owning doctor",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_start_encounter_state_and_forbidden_order"
+      ]
+    },
+    {
+      "label": "start_forbidden_before_state",
+      "description": "start_encounter checks doctor before state (wrong exception order)",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_start_encounter_state_and_forbidden_order"
+      ]
+    },
+    {
+      "label": "start_state_dropped",
+      "description": "start_encounter does not require CHECKED_IN",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_start_encounter_state_and_forbidden_order",
+        "test_state_machine_closed_encounter_and_settled_bill"
+      ]
+    },
+    {
+      "label": "start_status_wrong",
+      "description": "start_encounter leaves the encounter CHECKED_IN",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_start_encounter_state_and_forbidden_order",
+        "test_prescribe_dose_bounds_and_validation_order",
+        "test_prescribe_allergy_case_insensitive_and_normalized",
+        "test_order_lab_validation_and_duplicate",
+        "test_record_lab_result_flag_boundaries",
+        "test_record_lab_result_notifications_and_state",
+        "test_record_lab_result_invalid_values_and_unknown_lab",
+        "test_record_lab_result_rollback_on_notify_failure",
+        "test_close_encounter_validation_order",
+        "test_close_encounter_bill_math_rounding_and_status",
+        "test_close_encounter_rollback_on_update_failure",
+        "test_close_encounter_ignores_completed_prescriptions"
+      ]
+    },
+    {
+      "label": "start_opened_at_wrong",
+      "description": "start_encounter writes closed_at instead of opened_at",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_start_encounter_state_and_forbidden_order",
+        "test_close_encounter_bill_math_rounding_and_status"
+      ]
+    },
+    {
+      "label": "prescribe_allergy_dropped",
+      "description": "allergy check is disabled",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_prescribe_allergy_case_insensitive_and_normalized",
+        "test_end_to_end_cross_module_flow"
+      ]
+    },
+    {
+      "label": "prescribe_allergy_case_sensitive",
+      "description": "drug is not lowercased before the allergy check",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_prescribe_allergy_case_insensitive_and_normalized",
+        "test_end_to_end_cross_module_flow"
+      ]
+    },
+    {
+      "label": "prescribe_state_dropped",
+      "description": "prescribe does not require IN_PROGRESS",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_prescribe_dose_bounds_and_validation_order",
+        "test_state_machine_closed_encounter_and_settled_bill"
+      ]
+    },
+    {
+      "label": "prescribe_duplicate_dropped",
+      "description": "DuplicatePrescription is never raised",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_prescribe_dose_bounds_and_validation_order"
+      ]
+    },
+    {
+      "label": "prescribe_dose_guard_dropped",
+      "description": "dose range check is disabled",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_prescribe_dose_bounds_and_validation_order"
+      ]
+    },
+    {
+      "label": "prescribe_dose_bool_allowed",
+      "description": "True/False is accepted as a valid dose",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_prescribe_dose_bounds_and_validation_order"
+      ]
+    },
+    {
+      "label": "prescribe_dose_float_allowed",
+      "description": "a float dose such as 1.5 is accepted",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_prescribe_dose_bounds_and_validation_order"
+      ]
+    },
+    {
+      "label": "prescribe_dose_min_off_by_one",
+      "description": "MIN_DOSE_MG lowered from 1 to 0",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exception_hierarchy",
+        "test_prescribe_dose_bounds_and_validation_order"
+      ]
+    },
+    {
+      "label": "prescribe_dose_max_off_by_one",
+      "description": "MAX_DOSE_MG raised from 2000 to 2001",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exception_hierarchy",
+        "test_prescribe_dose_bounds_and_validation_order"
+      ]
+    },
+    {
+      "label": "prescribe_stores_raw_drug",
+      "description": "prescribe stores the drug without normalization",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_prescribe_allergy_case_insensitive_and_normalized",
+        "test_end_to_end_cross_module_flow"
+      ]
+    },
+    {
+      "label": "prescribe_status_wrong",
+      "description": "new prescriptions are created COMPLETED",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_prescribe_dose_bounds_and_validation_order",
+        "test_close_encounter_validation_order",
+        "test_close_encounter_bill_math_rounding_and_status",
+        "test_close_encounter_rollback_on_update_failure",
+        "test_close_encounter_ignores_completed_prescriptions",
+        "test_insurance_cap_accumulation_and_patient_isolation",
+        "test_pay_bill_validation",
+        "test_refer_rules",
+        "test_patient_summary_empty_rich_and_isolation",
+        "test_price_change_before_close_uses_current_price",
+        "test_state_machine_closed_encounter_and_settled_bill",
+        "test_isolation_file_connections"
+      ]
+    },
+    {
+      "label": "order_lab_state_dropped",
+      "description": "order_lab does not require IN_PROGRESS",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_order_lab_validation_and_duplicate",
+        "test_state_machine_closed_encounter_and_settled_bill"
+      ]
+    },
+    {
+      "label": "order_lab_duplicate_dropped",
+      "description": "DuplicateLabOrder is never raised",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_order_lab_validation_and_duplicate"
+      ]
+    },
+    {
+      "label": "order_lab_status_wrong",
+      "description": "new lab orders are created DONE",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_order_lab_validation_and_duplicate",
+        "test_record_lab_result_flag_boundaries",
+        "test_record_lab_result_notifications_and_state",
+        "test_record_lab_result_invalid_values_and_unknown_lab",
+        "test_record_lab_result_rollback_on_notify_failure",
+        "test_patient_summary_empty_rich_and_isolation",
+        "test_isolation_file_connections",
+        "test_end_to_end_cross_module_flow"
+      ]
+    },
+    {
+      "label": "lab_number_bool_allowed",
+      "description": "_lab_number accepts bool as a numeric result",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_record_lab_result_invalid_values_and_unknown_lab"
+      ]
+    },
+    {
+      "label": "lab_number_nan_allowed",
+      "description": "_lab_number accepts NaN/Inf",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_record_lab_result_invalid_values_and_unknown_lab"
+      ]
+    },
+    {
+      "label": "lab_critical_high_strict",
+      "description": "value == ref_high * 1.5 becomes HIGH instead of CRITICAL_HIGH",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_record_lab_result_flag_boundaries",
+        "test_record_lab_result_notifications_and_state",
+        "test_record_lab_result_rollback_on_notify_failure",
+        "test_patient_summary_empty_rich_and_isolation",
+        "test_isolation_file_connections"
+      ]
+    },
+    {
+      "label": "lab_critical_high_constant",
+      "description": "CRITICAL_HIGH_RATIO raised from 1.5 to 1.6",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exception_hierarchy",
+        "test_record_lab_result_flag_boundaries",
+        "test_record_lab_result_notifications_and_state",
+        "test_record_lab_result_rollback_on_notify_failure",
+        "test_patient_summary_empty_rich_and_isolation",
+        "test_isolation_file_connections"
+      ]
+    },
+    {
+      "label": "lab_high_inclusive",
+      "description": "value == ref_high becomes HIGH instead of NORMAL",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_record_lab_result_flag_boundaries"
+      ]
+    },
+    {
+      "label": "lab_critical_low_strict",
+      "description": "value == ref_low * 0.5 becomes LOW instead of CRITICAL_LOW",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_record_lab_result_flag_boundaries"
+      ]
+    },
+    {
+      "label": "lab_critical_low_zero_bug",
+      "description": "ref_low == 0 classifies value 0 as CRITICAL_LOW (degenerate rule)",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_record_lab_result_flag_boundaries"
+      ]
+    },
+    {
+      "label": "lab_critical_low_constant",
+      "description": "CRITICAL_LOW_RATIO raised from 0.5 to 0.6",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exception_hierarchy",
+        "test_record_lab_result_flag_boundaries",
+        "test_end_to_end_cross_module_flow"
+      ]
+    },
+    {
+      "label": "lab_low_inclusive",
+      "description": "value == ref_low becomes LOW instead of NORMAL",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_record_lab_result_flag_boundaries"
+      ]
+    },
+    {
+      "label": "lab_notify_only_high",
+      "description": "CRITICAL_LOW no longer writes a notification",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_record_lab_result_notifications_and_state",
+        "test_patient_summary_empty_rich_and_isolation"
+      ]
+    },
+    {
+      "label": "lab_notify_dropped",
+      "description": "critical results write no notification",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_record_lab_result_notifications_and_state",
+        "test_record_lab_result_rollback_on_notify_failure",
+        "test_patient_summary_empty_rich_and_isolation",
+        "test_isolation_file_connections",
+        "test_end_to_end_cross_module_flow"
+      ]
+    },
+    {
+      "label": "lab_notify_payload_wrong",
+      "description": "notification payload omits the test code",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_record_lab_result_notifications_and_state",
+        "test_patient_summary_empty_rich_and_isolation",
+        "test_end_to_end_cross_module_flow"
+      ]
+    },
+    {
+      "label": "lab_notify_kind_wrong",
+      "description": "notification kind is LAB instead of CRITICAL_LAB",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_record_lab_result_flag_boundaries",
+        "test_record_lab_result_notifications_and_state",
+        "test_record_lab_result_rollback_on_notify_failure",
+        "test_patient_summary_empty_rich_and_isolation",
+        "test_isolation_file_connections",
+        "test_end_to_end_cross_module_flow"
+      ]
+    },
+    {
+      "label": "lab_status_not_done",
+      "description": "record_lab_result leaves the lab order ORDERED",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_record_lab_result_flag_boundaries",
+        "test_record_lab_result_notifications_and_state"
+      ]
+    },
+    {
+      "label": "lab_range_equal_bounds_allowed",
+      "description": "ref_high == ref_low is accepted",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_record_lab_result_invalid_values_and_unknown_lab"
+      ]
+    },
+    {
+      "label": "lab_range_negative_value_allowed",
+      "description": "negative lab values are accepted",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_record_lab_result_invalid_values_and_unknown_lab"
+      ]
+    },
+    {
+      "label": "lab_unknown_error_type",
+      "description": "unknown lab raises InvalidLabValue instead of UnknownLab",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_record_lab_result_invalid_values_and_unknown_lab"
+      ]
+    },
+    {
+      "label": "close_consult_fee_off_by_one",
+      "description": "CONSULT_FEE_CENTS raised from 5000 to 5001",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exception_hierarchy",
+        "test_close_encounter_bill_math_rounding_and_status",
+        "test_close_encounter_ignores_completed_prescriptions",
+        "test_insurance_cap_accumulation_and_patient_isolation",
+        "test_pay_bill_validation",
+        "test_patient_summary_empty_rich_and_isolation",
+        "test_price_change_before_close_uses_current_price",
+        "test_state_machine_closed_encounter_and_settled_bill",
+        "test_isolation_file_connections",
+        "test_end_to_end_cross_module_flow"
+      ]
+    },
+    {
+      "label": "close_insurance_pct_off_by_one",
+      "description": "INSURANCE_PCT lowered from 70 to 69",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exception_hierarchy",
+        "test_close_encounter_bill_math_rounding_and_status",
+        "test_close_encounter_ignores_completed_prescriptions",
+        "test_insurance_cap_accumulation_and_patient_isolation",
+        "test_pay_bill_validation",
+        "test_patient_summary_empty_rich_and_isolation",
+        "test_price_change_before_close_uses_current_price",
+        "test_state_machine_closed_encounter_and_settled_bill",
+        "test_isolation_file_connections",
+        "test_end_to_end_cross_module_flow"
+      ]
+    },
+    {
+      "label": "close_insurance_round_instead_of_floor",
+      "description": "eligible uses rounding instead of floor division",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_close_encounter_bill_math_rounding_and_status"
+      ]
+    },
+    {
+      "label": "close_cap_ignored",
+      "description": "annual insurance cap is ignored",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_insurance_cap_accumulation_and_patient_isolation"
+      ]
+    },
+    {
+      "label": "close_cap_constant_off_by_one",
+      "description": "INSURANCE_CAP_CENTS raised from 500000 to 500001",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exception_hierarchy",
+        "test_insurance_cap_accumulation_and_patient_isolation"
+      ]
+    },
+    {
+      "label": "close_used_ignores_issued",
+      "description": "only PAID bills count toward the insurance cap",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_insurance_cap_accumulation_and_patient_isolation"
+      ]
+    },
+    {
+      "label": "close_no_rx_allowed",
+      "description": "encounter can be closed without an ACTIVE prescription",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_close_encounter_validation_order"
+      ]
+    },
+    {
+      "label": "close_unknown_price_skipped",
+      "description": "missing drug price is silently skipped",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_close_encounter_validation_order"
+      ]
+    },
+    {
+      "label": "close_patient_cents_wrong",
+      "description": "patient_cents ignores insurance",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_close_encounter_bill_math_rounding_and_status",
+        "test_close_encounter_ignores_completed_prescriptions",
+        "test_insurance_cap_accumulation_and_patient_isolation",
+        "test_pay_bill_validation",
+        "test_patient_summary_empty_rich_and_isolation",
+        "test_price_change_before_close_uses_current_price",
+        "test_state_machine_closed_encounter_and_settled_bill",
+        "test_isolation_file_connections",
+        "test_end_to_end_cross_module_flow"
+      ]
+    },
+    {
+      "label": "close_bill_status_wrong",
+      "description": "new bills are created PAID",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_close_encounter_bill_math_rounding_and_status",
+        "test_insurance_cap_accumulation_and_patient_isolation",
+        "test_pay_bill_validation",
+        "test_patient_summary_empty_rich_and_isolation",
+        "test_state_machine_closed_encounter_and_settled_bill",
+        "test_isolation_file_connections",
+        "test_end_to_end_cross_module_flow"
+      ]
+    },
+    {
+      "label": "close_encounter_not_closed",
+      "description": "close_encounter leaves the encounter IN_PROGRESS",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_close_encounter_bill_math_rounding_and_status",
+        "test_insurance_cap_accumulation_and_patient_isolation",
+        "test_refer_rules",
+        "test_patient_summary_empty_rich_and_isolation",
+        "test_state_machine_closed_encounter_and_settled_bill",
+        "test_isolation_file_connections",
+        "test_end_to_end_cross_module_flow"
+      ]
+    },
+    {
+      "label": "close_rx_not_completed",
+      "description": "close_encounter leaves prescriptions ACTIVE",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_close_encounter_bill_math_rounding_and_status",
+        "test_end_to_end_cross_module_flow"
+      ]
+    },
+    {
+      "label": "close_state_dropped",
+      "description": "close_encounter does not require IN_PROGRESS",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_close_encounter_validation_order"
+      ]
+    },
+    {
+      "label": "pay_amount_mismatch_allowed",
+      "description": "any amount is accepted for a bill",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_pay_bill_validation"
+      ]
+    },
+    {
+      "label": "pay_amount_float_truncation",
+      "description": "a float payment is truncated to int and accepted",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_pay_bill_validation"
+      ]
+    },
+    {
+      "label": "pay_state_dropped",
+      "description": "pay_bill does not require status ISSUED",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_pay_bill_validation",
+        "test_state_machine_closed_encounter_and_settled_bill"
+      ]
+    },
+    {
+      "label": "pay_not_marked_paid",
+      "description": "pay_bill leaves the bill ISSUED",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_insurance_cap_accumulation_and_patient_isolation",
+        "test_pay_bill_validation",
+        "test_patient_summary_empty_rich_and_isolation",
+        "test_state_machine_closed_encounter_and_settled_bill",
+        "test_isolation_file_connections",
+        "test_end_to_end_cross_module_flow"
+      ]
+    },
+    {
+      "label": "pay_not_stamped",
+      "description": "pay_bill stores paid_at as 0.0 instead of now",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_pay_bill_validation"
+      ]
+    },
+    {
+      "label": "cancel_free_window_strict",
+      "description": "cancelling exactly 86400s ahead is charged (strict >)",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_book_appointment_conflict_rules",
+        "test_cancel_appointment_window_fees_and_rebook"
+      ]
+    },
+    {
+      "label": "cancel_window_constant",
+      "description": "CANCEL_FREE_WINDOW_SEC lowered from 86400.0 to 86000.0",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exception_hierarchy",
+        "test_cancel_appointment_window_fees_and_rebook"
+      ]
+    },
+    {
+      "label": "cancel_late_fee_constant",
+      "description": "CANCEL_LATE_FEE_CENTS lowered from 2000 to 1999",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_public_constants_and_exception_hierarchy",
+        "test_book_appointment_conflict_rules",
+        "test_cancel_appointment_window_fees_and_rebook"
+      ]
+    },
+    {
+      "label": "cancel_late_status_wrong",
+      "description": "late cancellation is recorded as CANCELLED",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_cancel_appointment_window_fees_and_rebook"
+      ]
+    },
+    {
+      "label": "cancel_state_dropped",
+      "description": "cancel_appointment does not require BOOKED",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_check_in_grace_boundaries_and_no_show",
+        "test_cancel_appointment_window_fees_and_rebook",
+        "test_state_machine_closed_encounter_and_settled_bill"
+      ]
+    },
+    {
+      "label": "cancel_status_not_updated",
+      "description": "cancel_appointment leaves the appointment BOOKED",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_book_appointment_conflict_rules",
+        "test_check_in_grace_boundaries_and_no_show",
+        "test_cancel_appointment_window_fees_and_rebook",
+        "test_cancel_rollback_on_fee_failure"
+      ]
+    },
+    {
+      "label": "cancel_fee_not_written",
+      "description": "cancellation_fees row is never written",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_cancel_appointment_window_fees_and_rebook",
+        "test_cancel_rollback_on_fee_failure"
+      ]
+    },
+    {
+      "label": "cancel_zero_fee_not_recorded",
+      "description": "free cancellation records fee_cents=1",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_cancel_appointment_window_fees_and_rebook"
+      ]
+    },
+    {
+      "label": "refer_same_dept_case_folded",
+      "description": "same-department referral comparison lowercases both sides",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_refer_rules"
+      ]
+    },
+    {
+      "label": "refer_same_dept_dropped",
+      "description": "SameDeptReferral is never raised",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_refer_rules"
+      ]
+    },
+    {
+      "label": "refer_duplicate_dropped",
+      "description": "DuplicateReferral is never raised",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_refer_rules"
+      ]
+    },
+    {
+      "label": "refer_state_dropped",
+      "description": "refer does not require IN_PROGRESS",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_refer_rules",
+        "test_state_machine_closed_encounter_and_settled_bill"
+      ]
+    },
+    {
+      "label": "refer_created_at_zero",
+      "description": "refer ignores now and stores created_at=0.0",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_refer_rules"
+      ]
+    },
+    {
+      "label": "summary_critical_includes_high_low",
+      "description": "critical_labs counts HIGH/LOW as critical",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_patient_summary_empty_rich_and_isolation",
+        "test_end_to_end_cross_module_flow"
+      ]
+    },
+    {
+      "label": "summary_paid_includes_issued",
+      "description": "paid_cents counts unpaid ISSUED bills",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_insurance_cap_accumulation_and_patient_isolation",
+        "test_patient_summary_empty_rich_and_isolation"
+      ]
+    },
+    {
+      "label": "summary_completed_counts_all",
+      "description": "completed_encounters counts open encounters too",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_patient_summary_empty_rich_and_isolation"
+      ]
+    },
+    {
+      "label": "summary_insurance_only_paid",
+      "description": "insurance_cents only counts PAID bills",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_insurance_cap_accumulation_and_patient_isolation",
+        "test_patient_summary_empty_rich_and_isolation"
+      ]
+    },
+    {
+      "label": "summary_referrals_wrong",
+      "description": "referrals count uses patient_id != ?",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_patient_summary_empty_rich_and_isolation",
+        "test_end_to_end_cross_module_flow"
+      ]
+    },
+    {
+      "label": "init_db_not_idempotent",
+      "description": "init_db uses CREATE TABLE without IF NOT EXISTS",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_init_db_idempotent_and_schema",
+        "test_isolation_file_connections"
+      ]
+    },
+    {
+      "label": "init_db_index_renamed",
+      "description": "idx_bills_patient is created under a different name",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_init_db_idempotent_and_schema"
+      ]
+    },
+    {
+      "label": "schema_dose_check_removed",
+      "description": "prescriptions CHECK allows dose_mg 0",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_init_db_idempotent_and_schema"
+      ]
+    },
+    {
+      "label": "savepoint_rollback_removed",
+      "description": "_rollback_savepoint releases without rolling back",
+      "module": "app/emr_workflow.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_check_in_rollback_on_encounter_insert_failure",
+        "test_record_lab_result_rollback_on_notify_failure",
+        "test_close_encounter_rollback_on_update_failure",
+        "test_cancel_rollback_on_fee_failure"
+      ]
+    }
+  ]
+}

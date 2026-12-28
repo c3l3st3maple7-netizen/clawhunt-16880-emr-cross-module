@@ -1,0 +1,116 @@
+{
+  "task_id": "16880",
+  "title": "医疗 EMR 跨模块功能演进：挂号→就诊→处方过敏校验→检验危急值→医保限额计费的一体化状态机",
+  "estimate_hours": 18,
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "环境与表结构骨架",
+      "depends_on": [],
+      "checkpoint": "Python ≥ 3.12、SQLite ≥ 3.35、关键文件齐全；validate_structure.py 通过；init_db 幂等建 10 表 + 8 索引且列序与 CHECK 一致",
+      "check": "python3 environment/check_env.py && python3 scripts/validate_structure.py",
+      "est_minutes": 90
+    },
+    {
+      "id": "M2",
+      "name": "患者、药品价与挂号/签到状态机",
+      "depends_on": [
+        "M1"
+      ],
+      "checkpoint": "常量与 24 异常层次；bool/NaN/Inf/空串守卫；register_patient 过敏规范化与 DuplicatePatient；set_drug_price UPSERT；book_appointment 冲突(占号/释放)与 InvalidSlot；check_in 1800 等号边界、NO_SHOW 持久化、回滚",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'constants or init_db or guards or register_patient or set_drug_price or book_appointment or check_in' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M3",
+      "name": "就诊、处方过敏校验与检验危急值",
+      "depends_on": [
+        "M2"
+      ],
+      "checkpoint": "start_encounter 状态先于医生 Forbidden；prescribe 剂量 1..2000 与大小写无关 AllergyConflict；order_lab；record_lab_result 1.5 倍/0.5 倍等号边界、ref_low=0 退化、UnknownLab、CRITICAL_LAB 通知与回滚",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'start_encounter or prescribe or order_lab or record_lab_result' -q",
+      "est_minutes": 120
+    },
+    {
+      "id": "M4",
+      "name": "诊毕计费、医保限额、支付、取消与转诊汇总",
+      "depends_on": [
+        "M3"
+      ],
+      "checkpoint": "close_encounter 无 ACTIVE 处方拒绝、UnknownDrugPrice 零写入、70% 向下取整、500000 累计上限、回滚；pay_bill 精确整数与状态；cancel 86400 等号边界与 0/2000 费用；refer 精确科室；patient_summary 8 键口径",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'close_encounter or insurance_cap or pay_bill or cancel_appointment or cancel_rollback or refer_rules or patient_summary or price_change' -q",
+      "est_minutes": 120
+    },
+    {
+      "id": "M5",
+      "name": "跨模块状态闭合、文件连接隔离与端到端",
+      "depends_on": [
+        "M3",
+        "M4"
+      ],
+      "checkpoint": "CLOSED 就诊与 PAID 账单不可再操作；同一 SQLite 文件双连接跨模块可见性；全流程（挂号→签到→开方→检验→转诊→计费→支付→汇总）一致",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'state_machine or isolation_file or end_to_end' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M6",
+      "name": "判分测试、变异、审计与文档",
+      "depends_on": [
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "checkpoint": "空提交失败、参考解全量通过、全部变异被杀、ruff/mypy 0、模型试做与反作弊审计 completed/passed、遥测 6/6",
+      "check": "sh scripts/run.sh",
+      "est_minutes": 150
+    }
+  ],
+  "edges": [
+    {
+      "from": "M1",
+      "to": "M2"
+    },
+    {
+      "from": "M2",
+      "to": "M3"
+    },
+    {
+      "from": "M3",
+      "to": "M4"
+    },
+    {
+      "from": "M3",
+      "to": "M5"
+    },
+    {
+      "from": "M4",
+      "to": "M5"
+    },
+    {
+      "from": "M3",
+      "to": "M6"
+    },
+    {
+      "from": "M4",
+      "to": "M6"
+    },
+    {
+      "from": "M5",
+      "to": "M6"
+    }
+  ],
+  "telemetry": {
+    "fields": [
+      "milestone_id",
+      "timestamp",
+      "started_at",
+      "finished_at",
+      "wait_ms",
+      "tokens_in",
+      "tokens_out",
+      "agent_turns"
+    ],
+    "log_path": "docs/run-telemetry.jsonl",
+    "note": "每个里程碑记录开始/结束时间戳、等待时长(wait_ms)与 token 用量；缺失任一字段检查点判失败。"
+  }
+}
